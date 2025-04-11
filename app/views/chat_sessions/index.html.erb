@@ -1,0 +1,56 @@
+<!-- filepath: /Users/jamisomj/Code/vibe_coding_rails/app/views/chat_sessions/index.html.erb -->
+
+<div class="container mx-auto p-6">
+  <!-- Upload Codebase Section -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold mb-4">Upload Your Codebase</h2>
+    <%= form_with(model: Project.new, url: projects_path, local: false, html: { multipart: true }) do |form| %>
+      <div class="mb-4">
+        <%= form.label :name, "Project Name", class: "block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :name, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+      </div>
+      <div class="mb-4">
+        <%= form.label :codebase, "Upload Codebase", class: "block text-sm font-medium text-gray-700" %>
+        <%= form.file_field :codebase, class: "mt-1 block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none" %>
+      </div>
+      <%= form.submit "Upload", class: "px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" %>
+    <% end %>
+  </div>
+
+  <!-- Start Chat Session Section -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold mb-4">Start a Chat Session</h2>
+    <%= form_with(model: ChatSession.new, url: chat_sessions_path, local: false) do |form| %>
+      <div class="mb-4">
+        <%= form.label :content, "Enter Your Initial Question", class: "block text-sm font-medium text-gray-700" %>
+        <%= form.text_area :content, rows: 3, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+      </div>
+      <%= form.submit "Start Chat", class: "px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700" %>
+    <% end %>
+  </div>
+
+  <!-- Chat Interface Section -->
+  <div>
+    <h2 class="text-2xl font-bold mb-4">Chat with AI</h2>
+    <div id="chat" class="space-y-4">
+      <%= @chat_sessions.each do |chat_session| %>
+        <div class="p-4 bg-gray-100 rounded-md shadow">
+          <p class="font-semibold">You:</p>
+          <p class="text-gray-700"><%= chat_session.content %></p>
+          <%= chat_session.messages.each do |message| %>
+            <p class="font-semibold mt-2"><%= message.role.capitalize %>:</p>
+            <p class="text-gray-700"><%= message.content %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <%= form_with(url: chat_sessions_path, method: :post, local: false) do |form| %>
+      <div class="mt-4">
+        <%= form.label :content, "Ask a Question", class: "block text-sm font-medium text-gray-700" %>
+        <%= form.text_area :content, rows: 2, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+      </div>
+      <%= form.submit "Send", class: "px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 mt-2" %>
+    <% end %>
+  </div>
+</div>

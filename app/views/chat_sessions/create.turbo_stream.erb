@@ -1,0 +1,11 @@
+<turbo-stream action="append" target="chat">
+  <template>
+    <div class="message">
+      <p><strong>You:</strong> <%= @chat_session.content %></p>
+    </div>
+
+    <div class="message ai-response">
+  <p><strong>AI:</strong> <%= response %></p>
+</div>
+  </template>
+</turbo-stream>
