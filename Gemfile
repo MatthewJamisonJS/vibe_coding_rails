@@ -46,7 +46,7 @@ gem "ollama-ai"
 # gem "image_processing", "~> 1.2"
 
 # Use Phlex for rendering HTML in Ruby [https://phlex.dev]
-gem "phlex", "~> 2.1.2"
+gem "phlex", "~> 2.3.0"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
